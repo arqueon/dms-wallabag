@@ -12,6 +12,7 @@ import qs.Common
 import qs.Widgets
 import qs.Services
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 import "./JS/wallabag.js" as WB
 
 PluginComponent {
@@ -853,14 +854,14 @@ PluginComponent {
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: Theme.spacingXS
 
-                    DankActionButton {
+                    DActionButton {
                         iconName: "add"
                         buttonSize: 28
                         iconColor: popout.addMode ? Theme.primary : Theme.surfaceVariantText
                         onClicked: popout.addMode = !popout.addMode
                     }
 
-                    DankActionButton {
+                    DActionButton {
                         iconName: "refresh"
                         buttonSize: 28
                         iconColor: root.isLoading ? Theme.primary : Theme.surfaceVariantText
@@ -877,7 +878,7 @@ PluginComponent {
                 visible: popout.addMode
                 clip: true
 
-                DankTextField {
+                DTextField {
                     id: addField
                     anchors.left: parent.left
                     anchors.leftMargin: Theme.spacingS
@@ -933,7 +934,7 @@ PluginComponent {
                 width: parent.width
                 height: 36
 
-                DankTextField {
+                DTextField {
                     id: searchField
                     anchors.left: parent.left
                     anchors.leftMargin: Theme.spacingS
@@ -953,7 +954,7 @@ PluginComponent {
                     }
                 }
 
-                DankActionButton {
+                DActionButton {
                     id: clearSearch
                     visible: searchField.text !== ""
                     anchors.right: parent.right
@@ -999,7 +1000,7 @@ PluginComponent {
                             anchors.verticalCenter: parent.verticalCenter
                         }
 
-                        DankActionButton {
+                        DActionButton {
                             iconName: "select_all"
                             buttonSize: 26
                             iconColor: Theme.surfaceVariantText
@@ -1007,7 +1008,7 @@ PluginComponent {
                             onClicked: root.selectAllVisible()
                         }
 
-                        DankActionButton {
+                        DActionButton {
                             iconName: "close"
                             buttonSize: 26
                             iconColor: Theme.surfaceVariantText
@@ -1022,7 +1023,7 @@ PluginComponent {
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: 0
 
-                        DankActionButton {
+                        DActionButton {
                             iconName: "open_in_new"
                             buttonSize: 26
                             iconColor: Theme.surfaceVariantText
@@ -1030,7 +1031,7 @@ PluginComponent {
                             onClicked: root.batchOpen()
                         }
 
-                        DankActionButton {
+                        DActionButton {
                             iconName: root.filter === "archive" ? "unarchive" : "check_circle"
                             buttonSize: 26
                             iconColor: Theme.surfaceVariantText
@@ -1038,7 +1039,7 @@ PluginComponent {
                             onClicked: root.batchArchive()
                         }
 
-                        DankActionButton {
+                        DActionButton {
                             iconName: "star"
                             buttonSize: 26
                             iconColor: Theme.surfaceVariantText
@@ -1046,7 +1047,7 @@ PluginComponent {
                             onClicked: root.batchStar()
                         }
 
-                        DankActionButton {
+                        DActionButton {
                             iconName: root.batchDeleteArmed ? "delete_forever" : "delete"
                             buttonSize: 26
                             iconColor: root.batchDeleteArmed ? Theme.error : Theme.surfaceVariantText
@@ -1067,7 +1068,7 @@ PluginComponent {
                                  - toolbar.height - addRow.height - searchRow.height
                                  - selectionRow.height - Theme.spacingL * 3)
 
-                DankListView {
+                DListView {
                     id: entryList
                     anchors.fill: parent
                     clip: true
@@ -1120,7 +1121,7 @@ PluginComponent {
                                 height: 44
                                 anchors.verticalCenter: parent.verticalCenter
 
-                                DankIcon {
+                                DIcon {
                                     anchors.centerIn: parent
                                     name: root.isSelected(entryRow.modelData.id)
                                           ? "check_box" : "check_box_outline_blank"
@@ -1211,21 +1212,21 @@ PluginComponent {
                                     id: actionButtons
                                     spacing: 0
 
-                                    DankActionButton {
+                                    DActionButton {
                                         iconName: "star"
                                         buttonSize: 28
                                         iconColor: entryRow.modelData.isStarred ? Theme.primary : Theme.surfaceVariantText
                                         onClicked: root.toggleStar(entryRow.modelData)
                                     }
 
-                                    DankActionButton {
+                                    DActionButton {
                                         iconName: entryRow.modelData.isArchived ? "unarchive" : "check_circle"
                                         buttonSize: 28
                                         iconColor: entryRow.modelData.isArchived ? Theme.primary : Theme.surfaceVariantText
                                         onClicked: root.toggleArchive(entryRow.modelData)
                                     }
 
-                                    DankActionButton {
+                                    DActionButton {
                                         iconName: "open_in_new"
                                         buttonSize: 28
                                         iconColor: Theme.surfaceVariantText
@@ -1293,21 +1294,21 @@ PluginComponent {
                             Row {
                                 spacing: Theme.spacingXS
 
-                                DankActionButton {
+                                DActionButton {
                                     iconName: "content_copy"
                                     buttonSize: 26
                                     iconColor: Theme.surfaceVariantText
                                     onClicked: root.copyUrl(entryRow.modelData)
                                 }
 
-                                DankActionButton {
+                                DActionButton {
                                     iconName: "sync"
                                     buttonSize: 26
                                     iconColor: Theme.surfaceVariantText
                                     onClicked: root.reloadEntry(entryRow.modelData)
                                 }
 
-                                DankActionButton {
+                                DActionButton {
                                     iconName: root.pendingDeleteId === entryRow.modelData.id
                                               ? "delete_forever" : "delete"
                                     buttonSize: 26

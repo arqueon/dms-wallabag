@@ -9,6 +9,7 @@ import Quickshell.Io
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -150,7 +151,7 @@ PluginSettings {
             width: parent.width
             spacing: Theme.spacingS
 
-            DankTextField {
+            DTextField {
                 id: clientSecretField
                 width: parent.width - 100 - Theme.spacingS
                 height: 36
@@ -204,7 +205,7 @@ PluginSettings {
             width: parent.width
             spacing: Theme.spacingS
 
-            DankTextField {
+            DTextField {
                 id: passwordField
                 width: parent.width - 100 - Theme.spacingS
                 height: 36
